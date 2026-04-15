@@ -13,17 +13,28 @@ export default function RegisterPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const normalizedName = form.name.trim();
+    const normalizedEmail = form.email.trim().toLowerCase();
+    if (!normalizedName || normalizedName.length < 2) {
+      toast.error('Nome deve ter entre 2 e 100 caracteres');
+      return;
+    }
+    if (!normalizedEmail) {
+      toast.error('Informe um e-mail válido');
+      return;
+    }
     if (form.password.length < 6) {
       toast.error('Senha deve ter pelo menos 6 caracteres');
       return;
     }
     setLoading(true);
     try {
-      await register(form.name, form.email, form.password);
+      await register(normalizedName, normalizedEmail, form.password);
       toast.success('Conta criada! Bem-vindo ao TaskFlow!');
       navigate('/');
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Erro ao criar conta');
+      const validationError = err.response?.data?.errors?.[0]?.msg;
+      toast.error(validationError || err.response?.data?.message || 'Erro ao criar conta');
     } finally {
       setLoading(false);
     }

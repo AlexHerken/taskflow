@@ -19,7 +19,8 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const login = async (email, password) => {
-    const { data } = await api.post('/auth/login', { email, password });
+    const normalizedEmail = (email || '').trim().toLowerCase();
+    const { data } = await api.post('/auth/login', { email: normalizedEmail, password });
     localStorage.setItem('taskflow_token', data.token);
     localStorage.setItem('taskflow_user', JSON.stringify(data.user));
     setUser(data.user);
@@ -27,7 +28,13 @@ export const AuthProvider = ({ children }) => {
   };
 
   const register = async (name, email, password) => {
-    const { data } = await api.post('/auth/register', { name, email, password });
+    const normalizedName = (name || '').trim();
+    const normalizedEmail = (email || '').trim().toLowerCase();
+    const { data } = await api.post('/auth/register', {
+      name: normalizedName,
+      email: normalizedEmail,
+      password,
+    });
     localStorage.setItem('taskflow_token', data.token);
     localStorage.setItem('taskflow_user', JSON.stringify(data.user));
     setUser(data.user);

@@ -56,7 +56,7 @@ router.post(
   '/register',
   [
     body('name').trim().notEmpty().withMessage('Nome é obrigatório').isLength({ min: 2, max: 100 }),
-    body('email').isEmail().normalizeEmail().withMessage('E-mail inválido'),
+    body('email').trim().isEmail().normalizeEmail().withMessage('E-mail inválido'),
     body('password').isLength({ min: 6 }).withMessage('Senha deve ter pelo menos 6 caracteres'),
   ],
   register
@@ -102,7 +102,7 @@ router.post(
 router.post(
   '/login',
   [
-    body('email').isEmail().normalizeEmail().withMessage('E-mail inválido'),
+    body('email').trim().isEmail().normalizeEmail().withMessage('E-mail inválido'),
     body('password').notEmpty().withMessage('Senha é obrigatória'),
   ],
   login

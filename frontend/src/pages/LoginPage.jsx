@@ -13,13 +13,19 @@ export default function LoginPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const normalizedEmail = form.email.trim().toLowerCase();
+    if (!normalizedEmail) {
+      toast.error('Informe um e-mail válido');
+      return;
+    }
     setLoading(true);
     try {
-      await login(form.email, form.password);
+      await login(normalizedEmail, form.password);
       toast.success('Bem-vindo de volta!');
       navigate('/');
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Erro ao fazer login');
+      const validationError = err.response?.data?.errors?.[0]?.msg;
+      toast.error(validationError || err.response?.data?.message || 'Erro ao fazer login');
     } finally {
       setLoading(false);
     }
