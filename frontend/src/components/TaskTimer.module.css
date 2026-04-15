@@ -1,0 +1,42 @@
+.timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 3px 10px 3px 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.timer.active {
+  border-color: rgba(108, 99, 255, 0.4);
+  color: var(--accent-light);
+  animation: timerPulse 2s ease infinite;
+}
+
+.time {
+  min-width: 40px;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+.btn.reset:hover { background: var(--danger); border-color: var(--danger); }
