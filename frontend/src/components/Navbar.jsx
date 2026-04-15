@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { Zap, LayoutDashboard, User, LogOut, ChevronDown } from 'lucide-react';
+import { Zap, LayoutDashboard, User, LogOut, ChevronDown, PieChart } from 'lucide-react';
 import styles from './Navbar.module.css';
 
 export default function Navbar() {
@@ -31,6 +31,10 @@ export default function Navbar() {
           <Link to="/" className={`${styles.navLink} ${location.pathname === '/' ? styles.active : ''}`}>
             <LayoutDashboard size={16} />
             Tarefas
+          </Link>
+          <Link to="/analytics" className={`${styles.navLink} ${location.pathname === '/analytics' ? styles.active : ''}`}>
+            <PieChart size={16} />
+            Analytics
           </Link>
         </nav>
 
