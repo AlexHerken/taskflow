@@ -58,18 +58,18 @@ app.use((err, req, res, next) => {
 const start = async () => {
   try {
     await sequelize.authenticate();
-    console.log('✅ Conectado ao MySQL com sucesso');
+    console.log('Conectado ao MySQL com sucesso');
 
     // Sincronizar modelos (em produção use migrations)
     await sequelize.sync({ alter: true });
-    console.log('✅ Tabelas sincronizadas');
+    console.log('Tabelas sincronizadas');
 
     app.listen(PORT, () => {
-      console.log(`🚀 Servidor rodando em http://localhost:${PORT}`);
-      console.log(`📚 Swagger disponível em http://localhost:${PORT}/api/docs`);
+      console.log(`Servidor rodando em http://localhost:${PORT}`);
+      console.log(`Swagger disponível em http://localhost:${PORT}/api/docs`);
     });
   } catch (error) {
-    console.error('❌ Erro ao iniciar servidor:', error);
+    console.error('Erro ao iniciar servidor:', error);
     process.exit(1);
   }
 };
