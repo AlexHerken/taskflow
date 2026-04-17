@@ -4,7 +4,7 @@ Aplicação full stack de gerenciamento de tarefas com React, Node.js, MySQL e J
 
 ---
 
-## 📁 Estrutura do Projeto
+## Estrutura do Projeto
 
 ```
 taskflow/
@@ -14,7 +14,7 @@ taskflow/
 
 ---
 
-## 🗃️ Banco de Dados — MySQL
+## Banco de Dados — MySQL
 
 Crie o banco antes de iniciar o backend:
 
@@ -24,36 +24,8 @@ CREATE DATABASE taskflow_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 As tabelas são criadas automaticamente pelo Sequelize na primeira execução (`sync: alter`).
 
-### Estrutura das tabelas
 
-**users**
-| Coluna      | Tipo         | Descrição              |
-|-------------|--------------|------------------------|
-| id          | INT PK AI    |                        |
-| name        | VARCHAR(100) |                        |
-| email       | VARCHAR(150) | UNIQUE                 |
-| password    | VARCHAR(255) | bcrypt hash            |
-| avatar      | VARCHAR(255) | nome do arquivo        |
-| created_at  | DATETIME     |                        |
-| updated_at  | DATETIME     |                        |
-
-**tasks**
-| Coluna      | Tipo         | Descrição              |
-|-------------|--------------|------------------------|
-| id          | INT PK AI    |                        |
-| title       | VARCHAR(200) |                        |
-| description | TEXT         | nullable               |
-| status      | ENUM         | pending / in_progress / paused / completed |
-| priority    | ENUM         | low / medium / high    |
-| time_spent  | INT          | segundos               |
-| due_date    | DATE         | nullable               |
-| user_id     | INT FK       | → users.id             |
-| created_at  | DATETIME     |                        |
-| updated_at  | DATETIME     |                        |
-
----
-
-## ⚙️ Backend — Setup
+## Backend — Setup
 
 ### 1. Instalar dependências
 
@@ -102,7 +74,7 @@ Swagger/Docs em: **http://localhost:3001/api/docs**
 
 ---
 
-## 🖥️ Frontend — Setup
+## Frontend — Setup
 
 ### 1. Instalar dependências
 
@@ -123,35 +95,6 @@ Acesse: **http://localhost:5173**
 
 ---
 
-## 🔐 Endpoints da API
-
-### Autenticação (sem token)
-| Método | Rota                  | Descrição           |
-|--------|-----------------------|---------------------|
-| POST   | /api/auth/register    | Criar conta         |
-| POST   | /api/auth/login       | Login               |
-| GET    | /api/auth/me          | Dados do usuário    |
-
-### Usuários (requer JWT)
-| Método | Rota                  | Descrição           |
-|--------|-----------------------|---------------------|
-| PUT    | /api/users/profile    | Editar perfil + avatar |
-
-### Tarefas (requer JWT)
-| Método | Rota                  | Descrição           |
-|--------|-----------------------|---------------------|
-| GET    | /api/tasks            | Listar (com filtros)|
-| POST   | /api/tasks            | Criar tarefa        |
-| PUT    | /api/tasks/:id        | Editar tarefa       |
-| PATCH  | /api/tasks/:id/time   | Atualizar timer     |
-| DELETE | /api/tasks/:id        | Excluir tarefa      |
-
-### Parâmetros de filtro (GET /api/tasks)
-- `status` — pending | in_progress | paused | completed
-- `priority` — low | medium | high
-- `search` — busca por título e descrição
-- `page` — número da página (padrão: 1)
-- `limit` — itens por página (padrão: 50)
 
 ---
 
